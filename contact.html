@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Justice Point</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-form {
+            background-color: rgba(212, 165, 116, 0.1);
+            padding: 2rem;
+            border: 2px solid var(--sepia-dark);
+            margin: 2rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--sepia-medium);
+            background-color: var(--parchment);
+            color: var(--text-dark);
+            font-family: var(--font-accent);
+            font-size: 1rem;
+            transition: all 300ms ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(139, 69, 19, 0.2);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--sepia-medium);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--accent);
+            color: var(--parchment);
+            font-weight: 600;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 300ms ease;
+        }
+
+        .form-submit:hover {
+            background-color: var(--parchment);
+            color: var(--accent);
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contact-info-box {
+            padding: 1.5rem;
+            background-color: rgba(212, 165, 116, 0.1);
+            border: 2px solid var(--sepia-dark);
+            transition: all 300ms ease;
+        }
+
+        .contact-info-box:hover {
+            background-color: rgba(212, 165, 116, 0.2);
+            border-color: var(--accent);
+        }
+
+        .contact-info-box h3 {
+            font-family: var(--font-display);
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-info-box p {
+            margin: 0;
+            color: var(--sepia-medium);
+            font-family: var(--font-accent);
+        }
+
+        .contact-info-box a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 300ms ease;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .contact-info-box a:hover {
+            color: var(--sepia-dark);
+            border-bottom-color: var(--sepia-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="scroll-tab scroll-tab-left"></div>
+            <a href="index.html" class="logo">JUSTICE POINT</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </div>
+            <div class="scroll-tab scroll-tab-right"></div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="article-wrapper">
+        <article class="article-container">
+            <div class="torn-paper torn-paper-top"></div>
+
+            <div class="article-header">
+                <div class="article-meta">
+                    <span class="meta-category">CONTACT US</span>
+                </div>
+                <h1 class="article-title">Get in Touch</h1>
+                <p class="article-subtitle">Contact our team for a confidential consultation about your case</p>
+            </div>
+
+            <div class="article-divider"></div>
+
+            <div class="article-content">
+                <section class="content-section">
+                    <h2 class="section-title">Send Us a Message</h2>
+                    <p>
+                        Have a potential case or questions about our services? Fill out the form below and our team will respond promptly. All inquiries are treated with complete confidentiality.
+                    </p>
+
+                    <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+353 1 234 5678">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="case-type">Case Type *</label>
+                            <select id="case-type" name="case-type" required>
+                                <option value="">Select a case type</option>
+                                <option value="medical-negligence">Medical Negligence</option>
+                                <option value="severe-injury">Severe Injury</option>
+                                <option value="birth-injury">Birth Injury</option>
+                                <option value="surgical-negligence">Surgical Negligence</option>
+                                <option value="personal-injury">Personal Injury</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Case Details *</label>
+                            <textarea id="message" name="message" placeholder="Please describe your case and the circumstances..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit">Send Inquiry</button>
+                    </form>
+                </section>
+
+                <div class="article-divider"></div>
+
+                <section class="content-section">
+                    <h2 class="section-title">Other Contact Methods</h2>
+                    <p>
+                        For urgent matters or to speak directly with our team, please use the following contact information:
+                    </p>
+                    <div class="contact-info-grid">
+                        <div class="contact-info-box">
+                            <h3>Email</h3>
+                            <p>
+                                <a href="mailto:info@justicepoint.ie">info@justicepoint.ie</a>
+                            </p>
+                        </div>
+                        <div class="contact-info-box">
+                            <h3>Phone</h3>
+                            <p>
+                                <a href="tel:+353123456789">+353 1 234 5678</a>
+                            </p>
+                        </div>
+                        <div class="contact-info-box">
+                            <h3>Office Hours</h3>
+                            <p>Monday - Friday<br>9:00 AM - 5:00 PM<br>Dublin, Ireland</p>
+                        </div>
+                        <div class="contact-info-box">
+                            <h3>Emergency</h3>
+                            <p>
+                                <a href="tel:+353123456790">+353 1 234 5679</a>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="article-divider"></div>
+
+                <section class="content-section">
+                    <p style="font-size: 0.9rem; color: var(--sepia-medium); text-align: center;">
+                        All inquiries are treated with complete confidentiality. We typically respond to inquiries within 24 hours. Initial consultations are provided on a no-obligation basis.
+                    </p>
+                </section>
+            </div>
+
+            <div class="torn-paper torn-paper-bottom"></div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>JUSTICE POINT</h3>
+                    <p>Specialized legal services for individuals seeking compensation for medical malpractice and severe injury claims throughout Ireland, combining extensive legal expertise with a client-centered approach.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <p class="footer-copyright">© 2026 Justice Point. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (!name || !email || !message) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            alert('Thank you for your inquiry. Our team will contact you shortly to discuss your case.');
+            form.reset();
+        }
+    </script>
+</body>
+</html>
